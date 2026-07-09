@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mapa de Escuelas de Tampico</title>
+    <link rel="icon" href="data:,">
+    <link rel="preconnect" href="https://unpkg.com">
+    <link rel="preconnect" href="https://server.arcgisonline.com">
+    <link rel="preconnect" href="https://basemaps.cartocdn.com">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    >
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Panel de escuelas">
+        <header class="sidebar-header">
+          <p class="eyebrow">Tampico, Tamaulipas</p>
+          <h1>Mapa de escuelas</h1>
+          <div class="summary-grid" aria-label="Resumen">
+            <div>
+              <strong id="totalSchools">0</strong>
+              <span>registros</span>
+            </div>
+            <div>
+              <strong id="visibleSchools">0</strong>
+              <span>visibles</span>
+            </div>
+            <div>
+              <strong id="reviewSchools">0</strong>
+              <span>por revisar</span>
+            </div>
+          </div>
+        </header>
+
+        <section class="controls" aria-label="Filtros">
+          <label class="search-label" for="searchInput">Buscar</label>
+          <input
+            id="searchInput"
+            type="search"
+            autocomplete="off"
+            placeholder="Escuela, CCT, colonia o domicilio"
+          >
+
+          <div class="filter-row">
+            <label for="levelFilter">Nivel</label>
+            <select id="levelFilter"></select>
+          </div>
+
+          <div class="filter-row">
+            <label for="turnFilter">Turno</label>
+            <select id="turnFilter"></select>
+          </div>
+
+          <fieldset class="confidence">
+            <legend>Ubicación</legend>
+            <label>
+              <input id="includeReview" type="checkbox" checked>
+              Incluir puntos por revisar
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="list-header" aria-live="polite">
+          <h2>Escuelas</h2>
+          <button id="resetView" type="button">Recentrar</button>
+        </section>
+        <div id="schoolList" class="school-list"></div>
+      </aside>
+
+      <section class="map-panel" aria-label="Mapa interactivo">
+        <div id="map"></div>
+        <div class="legend" aria-label="Leyenda">
+          <span><i class="dot dot-pre"></i>Preescolar</span>
+          <span><i class="dot dot-pri"></i>Primaria</span>
+          <span><i class="dot dot-review"></i>Revisar</span>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    ></script>
+    <script src="data/schools.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
